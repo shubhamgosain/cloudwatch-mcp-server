@@ -312,6 +312,47 @@ Your IAM user/role lacks required permissions. Ensure you have:
 3. Test manually: `node /path/to/dist/index.js --help`
 4. Restart Claude Desktop / Cursor after config changes
 
+## Testing
+
+The project includes a comprehensive test suite using Jest.
+
+### Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run tests with coverage report
+npm run test:coverage
+```
+
+### Test Structure
+
+```
+tests/
+├── lib/
+│   └── logging.test.ts          # Logging module tests
+└── tools/
+    └── cloudwatch/
+        ├── client.test.ts       # AWS SDK client tests (mocked)
+        ├── schema.test.ts       # Zod schema validation tests
+        └── tools.test.ts        # MCP tool structure tests
+```
+
+### Test Coverage
+
+| Module | Coverage |
+|--------|----------|
+| `lib/logging.ts` | 100% |
+| `tools/cloudwatch/schema.ts` | 100% |
+| `tools/cloudwatch/client.ts` | ~86% |
+| `tools/cloudwatch/tools.ts` | ~14% (structure only) |
+
+The client tests mock the AWS SDK to test business logic without real AWS calls. Tool tests focus on validating structure and parameter schemas.
+
 ## Project Structure
 
 ```
@@ -326,9 +367,13 @@ cloudwatch-mcp-server/
 │           ├── schema.ts        # Zod schemas for validation
 │           ├── tools.ts         # MCP tool definitions
 │           └── index.ts         # Exports
+├── tests/                       # Unit tests
+│   ├── lib/
+│   └── tools/cloudwatch/
 ├── dist/                        # Compiled JavaScript (generated)
 ├── package.json
 ├── tsconfig.json
+├── jest.config.js               # Jest configuration
 └── README.md
 ```
 
